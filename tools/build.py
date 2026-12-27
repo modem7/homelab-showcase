@@ -28,7 +28,7 @@ ABOUT = {
     "Cloudflare": "Hosts the public DNS and also acts as a proxy.",
     "Traefik": "The front door for the web apps. Containers describe their own routes with labels.",
     "CrowdSec": "Works with Traefik to turn away traffic it has flagged.",
-    "guest A1": "A Docker host. One of the two Pi-hole resolvers runs as a guest on this node.",
+    "guest A1": "A Docker host, and one of the two Pi-hole resolvers.",
     "guest A2": "A Docker host.",
     "guest A3": "A Docker host.",
     "guest A4": "A Docker host.",
@@ -127,9 +127,15 @@ def numbers(page: str) -> dict:
     out = {key: int(match.group(1)) for key, match in found.items()}
     out["servers"] = []
     for name, body in servers:
-        guests = re.search(r"(\d+) guests</p>", body)
+        guests = re.search(r"(\d+) guests?</p>", body)
         out["servers"].append((name, guests and int(guests.group(1)),
-                               sum(map(int, re.findall(r">(\d+) containers<", body)))))
+                               sum(map(int, re.findall(r">(\d+) containers?<", body)))))
+    if not (out["servers"][0][1] and out["servers"][1][1]):
+        sys.exit("A home server has no guest count. Nothing written.")
+    # ABOUT says which guest is the big one, and guest names follow the order they are drawn in.
+    sizes = {g: int(c) for g, c in re.findall(r">(guest \w+)</b> <small[^>]*>(\d+) containers?<", page)}
+    if not sizes or max(sizes, key=sizes.get) != "guest B1":
+        sys.exit("guest B1 is no longer the largest host. Check ABOUT. Nothing written.")
     return out
 
 
@@ -153,7 +159,7 @@ def hero(n: dict) -> str:
     lines = (
         line("M400 90 V130", "#5b8fd6", 2) + line("M400 210 V250", "#5b8fd6", 2)
         + line("M300 350 V385 H140 V420", "#9a7bd0", 3) + line("M400 350 V420", "#2a9d8f", 2)
-        + line("M660 420 V300 H580", "#e06c75", 3, dashed=True)
+        + line("M660 420 V50 H550", "#e06c75", 4, dashed=True)
         + line("M140 550 V580 H400 V620", "#b26b9c", 4) + line("M400 550 V620", "#b26b9c", 3)
         + line("M660 550 V580 H400 V620", "#b26b9c", 5)
     )
@@ -173,7 +179,7 @@ def hero(n: dict) -> str:
         ".t{font-size:28px;font-weight:700;fill:#ededed}.s{font-size:21px;fill:#c4c4c4}"
         "@media (prefers-reduced-motion: reduce){circle{display:none}}</style>\n"
         '<rect width="800" height="710" rx="14" fill="#2d2d2d"/>\n'
-        f'{lines}\n{boxes}\n<text x="672" y="288" class="s">watches</text>\n</svg>\n'
+        f'{lines}\n{boxes}\n<text x="660" y="36" class="s">watches</text>\n</svg>\n'
     )
 
 
@@ -204,7 +210,10 @@ def main() -> None:
              f'style="color:#EDEDED">how it is built and how I would rebuild it</a>.</p></div>\n')
     # Open on the Overview, the tab that moves, where there is room for it.
     start = ('<script>if (innerWidth >= 1100) document.querySelector(\'button[data-view="overview"]\')'
-             '.click()</script>\n</body>')
+             '.click();'
+             'document.addEventListener("keydown", (e) => {'
+             'if ((e.key === "Enter" || e.key === " ") && e.target.matches(".box:not(button)")) '
+             '{ e.preventDefault(); e.target.click(); } });</script>\n</body>')
     site = page.replace("</head>", meta, 1).replace("</body>", start, 1)
     site, placed = re.subn(r"<body[^>]*>\n?", lambda m: m.group(0) + intro, site, count=1)
     if not placed:
