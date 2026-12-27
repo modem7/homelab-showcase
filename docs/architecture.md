@@ -6,7 +6,7 @@ The server and guest names here are made up, only to tell machines apart.
 
 ## Overview
 
-![Overview: visitors reach Traefik through Cloudflare; three servers copy to backups](img/overview.png)
+![Overview: visitors reach Traefik through Cloudflare; three servers copy to backups](img/overview.svg)
 
 - **Server A** and **server B** are the two nodes of a Proxmox cluster. Between them they hold
   21 guests: virtual machines and Linux containers.
