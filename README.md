@@ -1,5 +1,13 @@
 # Homelab showcase
 
+**93 containers, a two-node Proxmox cluster, and one server outside the house that tells me when it all falls over.**
+
+This is my real homelab: how it is put together, why, and how I would rebuild it from nothing.
+
+### [▶ Explore the live diagram](https://modem7.github.io/homelab-showcase/)
+
+[![Animated overview: visitors pass through Cloudflare and Traefik to two home servers, a third server sits outside, and all are copied to backups](docs/img/overview.svg)](https://modem7.github.io/homelab-showcase/)
+
 [![Licence: CC BY 4.0](https://img.shields.io/badge/licence-CC%20BY%204.0-981e32)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/modem7/homelab-showcase?color=981e32)](https://github.com/modem7/homelab-showcase/commits/master)
 
@@ -13,15 +21,34 @@
 ![Pi-hole](https://img.shields.io/badge/Pi--hole-96060C?logo=pihole&logoColor=white)
 ![Uptime Kuma](https://img.shields.io/badge/Uptime%20Kuma-3A8F5C?logo=uptimekuma&logoColor=white)
 
-A description of my real homelab: how it is put together and how I would rebuild it.
+## The clever bits
 
-![Summary: visitors, the front door, services, data and backups](docs/img/summary.png)
+| | |
+|---|---|
+| **It documents itself** | A tool I wrote reads the live APIs and draws the diagrams. [How](docs/architecture.md#automation) |
+| **The watchman lives elsewhere** | Monitoring runs outside the home, so it can still shout when the home is offline. [Why](docs/decisions.md#2-monitoring-lives-outside-the-home) |
+| **Backups without downtime** | Databases are dumped while their services keep running. [Why](docs/decisions.md#4-database-dumps-without-stopping-services) |
+| **DNS survives a dead node** | Two Pi-hole resolvers, each with its own Unbound, on different nodes. [Why](docs/decisions.md#5-two-dns-resolvers-on-separate-nodes) |
+
+## What if a server dies?
+
+A third voter keeps the surviving Proxmox node in charge, and some containers should start there
+from a copy at most two hours old. If the node lost is the one holding the front door and storage,
+there is more to do. [The recovery plan](docs/recovery.md#failure-scenarios) covers that, down to
+losing both nodes.
 
 ## Read
 
 - [Architecture](docs/architecture.md): the layers, with diagrams.
 - [Disaster recovery](docs/recovery.md): dependencies, rebuild order and failure scenarios.
 - [Decision records](docs/decisions.md): the main choices and why.
+
+## Tools that came out of it
+
+- [homelab-inventory](https://github.com/modem7/homelab-inventory): documentation and diagrams from live APIs.
+- [crowdsec-troubleshooter](https://github.com/modem7/crowdsec-troubleshooter): a wellness check for CrowdSec with Traefik.
+- [Taskcrane](https://github.com/modem7/taskcrane): a throwaway Linux box for Claude Code, over SSH.
+- [public_scripts](https://github.com/modem7/public_scripts): scripts for the general public.
 
 ## What is left out
 
@@ -30,9 +57,13 @@ and configuration files are not included. It is a description to read, not somet
 
 ## About the diagrams
 
-The two diagram images come from
-[homelab-inventory](https://github.com/modem7/homelab-inventory), my tool that reads live APIs
-and draws what it finds. They show a counts-only view of data collected on 16 December 2026.
+The diagrams and the [live site](https://modem7.github.io/homelab-showcase/) come from the counts-only
+page that [homelab-inventory](https://github.com/modem7/homelab-inventory) writes. They show data
+collected on 16 December 2026. To refresh them, run this and commit what changes:
+
+```sh
+python tools/build.py path/to/share-counts.html
+```
 
 ## Licence
 
