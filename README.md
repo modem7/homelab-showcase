@@ -59,7 +59,8 @@ and configuration files are not included. It is a description to read, not somet
 
 The diagrams and the [live site](https://modem7.github.io/homelab-showcase/) come from the counts-only
 page that [homelab-inventory](https://github.com/modem7/homelab-inventory) writes. They show data
-collected on 16 December 2026. To refresh them, run this and commit what changes:
+collected on 16 December 2026. To refresh them, run this and commit what changes. It needs Python 3.10 or later and Chrome or Edge.
+Whatever is in `site/` is published when it reaches `master`.
 
 ```sh
 python tools/build.py path/to/share-counts.html

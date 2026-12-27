@@ -25,7 +25,7 @@ WIDTH = 1600
 # Shows one tab without its controls, and reports the lines and dots the page drew.
 # The width is fixed because headless Chrome lays out --dump-dom narrower than --screenshot.
 CAPTURE = """<style>body{width:1600px}nav,#side,.s-hint,footer,#capture{display:none!important}
-.e-dot{display:none}body.summary{height:800px;display:flex;flex-direction:column;
+.e-dot{display:none}body.summary{height:%dpx;display:flex;flex-direction:column;
 justify-content:center}</style><script>
 document.querySelector('button[data-view="%s"]').click();
 setTimeout(() => {
@@ -85,11 +85,14 @@ def main() -> None:
     meta = (f'<meta property="og:title" content="My homelab">\n'
             f'<meta property="og:description" content="How it fits together, with moving parts.">\n'
             f'<meta property="og:image" content="{SITE}social.png">\n'
-            f'<meta name="twitter:card" content="summary_large_image">\n</head>')
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            # Narrow screens scroll the Overview sideways; squeezed, its columns overlap.
+            f'<style>.t-sheet{{min-width:1100px}}</style>\n</head>')
     link = (f'<footer class="showcase" style="padding:0 32px 28px"><a href="{REPO}" '
             f'style="color:#EDEDED">How it is built, and how I would rebuild it</a></footer>\n'
-            # Open on the Overview: it is the tab that moves.
-            f'<script>document.querySelector(\'button[data-view="overview"]\').click()</script>\n</body>')
+            # Open on the Overview, the tab that moves, where there is room for it.
+            f'<script>if (innerWidth >= 1100) document.querySelector(\'button[data-view="overview"]\').click()'
+            f'</script>\n</body>')
     site = page.replace("</head>", meta, 1).replace("</body>", link, 1)
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
@@ -97,7 +100,7 @@ def main() -> None:
 
         def capture(tab: str, height: int, shot: Path | None) -> str:
             copy = Path(temp, "page.html")
-            copy.write_text(site.replace("</body>", CAPTURE % tab + "</body>"), encoding="utf-8")
+            copy.write_text(site.replace("</body>", CAPTURE % (height, tab) + "</body>"), encoding="utf-8")
             flags = [f"--screenshot={shot}"] if shot else ["--dump-dom"]
             return run(copy, profile, height, *flags)
 
@@ -107,12 +110,15 @@ def main() -> None:
             sys.exit("The page did not draw its Overview lines.")
         drawn = json.loads(html.unescape(found.group(1)))
         height = drawn["height"]
+        if not drawn["dots"]:
+            sys.exit("No moving dots. Is reduced motion turned on? Nothing written.")
 
         still = Path(temp, "overview.png")
         capture("overview", height, still)
         social = ROOT / "site/social.png"
         social.parent.mkdir(exist_ok=True)
         capture("summary", WIDTH // 2, social)
+        capture("summary", 500, ROOT / "docs/img/summary.png")
 
         dots = "".join(
             f'<circle r="3.4" fill="{html.escape(fill)}"><animateMotion dur="{dur}" begin="{begin}" '
@@ -130,7 +136,7 @@ def main() -> None:
         )
 
     (ROOT / "site/index.html").write_text(site, encoding="utf-8", newline="\n")
-    print(f"Wrote site/index.html, site/social.png and docs/img/overview.svg "
+    print(f"Wrote site/index.html, site/social.png and docs/img/ "
           f"({len(drawn['dots'])} moving dots).")
 
 
