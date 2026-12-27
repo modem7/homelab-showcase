@@ -5,8 +5,8 @@ _extends: .github
 repository:
   name: homelab-showcase
   description: How my homelab is put together and how I would rebuild it.
-  homepage: https://modem7.com
-  topics: homelab, self-hosted, proxmox, disaster-recovery, documentation
+  homepage: https://modem7.github.io/homelab-showcase/
+  topics: homelab, self-hosted, proxmox, disaster-recovery, documentation, docker, traefik, cloudflare, crowdsec, authentik, unraid, pihole, github-pages
 
   private: false
   has_issues: true
