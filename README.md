@@ -6,7 +6,7 @@ This is my real homelab: how it is put together, why, and how I would rebuild it
 
 ### [▶ Explore the live diagram](https://modem7.github.io/homelab-showcase/)
 
-[![Animated overview: visitors pass through Cloudflare and Traefik to two home servers, a third server sits outside, and all are copied to backups](docs/img/overview.svg)](https://modem7.github.io/homelab-showcase/)
+[![Animated overview: visitors pass through Cloudflare and Traefik to two home servers, a third server sits outside, and all are copied to backups](docs/img/hero.svg)](https://modem7.github.io/homelab-showcase/)
 
 [![Licence: CC BY 4.0](https://img.shields.io/badge/licence-CC%20BY%204.0-981e32)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/modem7/homelab-showcase?color=981e32)](https://github.com/modem7/homelab-showcase/commits/master)

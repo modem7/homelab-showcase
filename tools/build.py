@@ -22,9 +22,33 @@ REPO = "https://github.com/modem7/homelab-showcase"
 SITE = "https://modem7.github.io/homelab-showcase/"
 WIDTH = 1600
 
+# What the live site says when a box is chosen. Keep it to what docs/ already makes public.
+ABOUT = {
+    "Visitors": "Anyone on the internet, arriving at a public address.",
+    "Cloudflare": "Hosts the public DNS and also acts as a proxy.",
+    "Traefik": "The front door for the web apps. Containers describe their own routes with labels.",
+    "CrowdSec": "Works with Traefik to turn away traffic it has flagged.",
+    "guest A1": "A Docker host. One of the two Pi-hole resolvers runs as a guest on this node.",
+    "guest A2": "A Docker host.",
+    "guest A3": "A Docker host.",
+    "guest A4": "A Docker host.",
+    "guest B1": "The largest Docker host. Traefik, CrowdSec and Authentik live here, so it comes "
+                "back early in a rebuild.",
+    "guest B2": "The second Pi-hole resolver, on the other node, so DNS survives losing one.",
+    "guest C1": "The server outside the home. Uptime Kuma runs on it.",
+    "server A": "One of the two Proxmox cluster nodes at home.",
+    "server B": "The other Proxmox node. It also runs Unraid, which serves the network storage.",
+    "server C": "Outside the home, so monitoring keeps running when the home is offline.",
+    "Other guests": "Virtual machines and Linux containers not counted as container hosts.",
+    "Backups \u00b7 3 places": "Whole guests, application files, database dumps and the network "
+                               "controller's own backup.",
+    "Services": "The web apps, published through the front door.",
+    "Backups": "Made at more than one level, so one lost file does not mean restoring a machine.",
+}
+
 # Shows one tab without its controls, and reports the lines and dots the page drew.
 # The width is fixed because headless Chrome lays out --dump-dom narrower than --screenshot.
-CAPTURE = """<style>body{width:1600px}nav,#side,.s-hint,footer,#capture{display:none!important}
+CAPTURE = """<style>body{width:1600px}nav,#side,.s-hint,.showcase,#capture{display:none!important}
 .e-dot{display:none}body.summary{height:%dpx;display:flex;flex-direction:column;
 justify-content:center}</style><script>
 document.querySelector('button[data-view="%s"]').click();
@@ -76,24 +100,115 @@ def check_counts_only(page: str) -> None:
         sys.exit("This is not the counts-only copy (share-counts.html). Nothing written.")
 
 
+def describe(page: str) -> str:
+    """Give every box something to say, so that no click on the site comes up empty."""
+    data = re.search(r'(<script[^>]*id="data"[^>]*>)(.*?)(</script>)', page, re.S)
+    views = json.loads(data.group(2))
+    for key in views["order"]:
+        for box in views[key]["boxes"].values():
+            if box["details"]:
+                continue
+            if box["label"] not in ABOUT:
+                sys.exit(f"No text for the box {box['label']!r}. Add it to ABOUT. Nothing written.")
+            box["details"] = [["About", ABOUT[box["label"]]]]
+    text = json.dumps(views).replace("</", "<\\/")
+    return page[: data.start(2)] + text + page[data.end(2) :]
+
+
+def numbers(page: str) -> dict:
+    """The counts the README picture and the site's opening line use."""
+    found = {}
+    for key, words in (("containers", "containers"), ("apps", "apps reachable from outside"),
+                       ("places", "backup places")):
+        found[key] = re.search(rf"<b>(\d+)</b> {words}", page)
+    servers = re.findall(r'<section class="e-server[ "].*?<h2>(.*?)</h2>(.*?)</section>', page, re.S)
+    if not all(found.values()) or len(servers) != 3:
+        sys.exit("The page's counts are not where they were. Nothing written.")
+    out = {key: int(match.group(1)) for key, match in found.items()}
+    out["servers"] = []
+    for name, body in servers:
+        guests = re.search(r"(\d+) guests</p>", body)
+        out["servers"].append((name, guests and int(guests.group(1)),
+                               sum(map(int, re.findall(r">(\d+) containers<", body)))))
+    return out
+
+
+def hero(n: dict) -> str:
+    """The README picture: few words and big type, because GitHub shrinks it."""
+    def box(x, y, w, h, colour, title, *lines):
+        mid = x + w / 2
+        text = "".join(f'<text x="{mid}" y="{y + 66 + 26 * i}" class="s">{html.escape(t)}</text>'
+                       for i, t in enumerate(lines))
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#3a3d43"/>'
+                f'<rect x="{x + 6}" y="{y}" width="{w - 12}" height="5" fill="{colour}"/>'
+                f'<text x="{mid}" y="{y + 38}" class="t">{html.escape(title)}</text>{text}')
+
+    def line(path, colour, seconds, dashed=False):
+        dash = ' stroke-dasharray="7 6"' if dashed else ""
+        return (f'<path d="{path}" fill="none" stroke="#a6a6a6" stroke-width="2"{dash}/>'
+                f'<circle r="6" fill="{colour}"><animateMotion dur="{seconds}s" '
+                f'repeatCount="indefinite" path="{path}"/></circle>')
+
+    (a, a_guests, a_count), (b, b_guests, b_count), (c, _, c_count) = n["servers"]
+    lines = (
+        line("M400 90 V130", "#5b8fd6", 2) + line("M400 210 V250", "#5b8fd6", 2)
+        + line("M300 350 V385 H140 V420", "#9a7bd0", 3) + line("M400 350 V420", "#2a9d8f", 2)
+        + line("M660 420 V300 H580", "#e06c75", 3, dashed=True)
+        + line("M140 550 V580 H400 V620", "#b26b9c", 4) + line("M400 550 V620", "#b26b9c", 3)
+        + line("M660 550 V580 H400 V620", "#b26b9c", 5)
+    )
+    boxes = (
+        box(250, 10, 300, 80, "#5b8fd6", "Visitors", f"{n['apps']} apps reachable")
+        + box(250, 130, 300, 80, "#5b8fd6", "Cloudflare", "DNS and proxy")
+        + box(220, 250, 360, 100, "#5b8fd6", "Front door", "Traefik · CrowdSec",
+              "Authentik sign-in")
+        + box(20, 420, 240, 130, "#9a7bd0", a, f"{a_guests} guests", f"{a_count} containers")
+        + box(280, 420, 240, 130, "#2a9d8f", b, f"{b_guests} guests", f"{b_count} containers")
+        + box(540, 420, 240, 130, "#8894ad", c, "outside the home", f"{c_count} containers")
+        + box(250, 620, 300, 80, "#b26b9c", "Backups", f"in {n['places']} places")
+    )
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 710" width="800" height="710">\n'
+        "<style>text{font-family:system-ui,'Segoe UI',sans-serif;text-anchor:middle}"
+        ".t{font-size:28px;font-weight:700;fill:#ededed}.s{font-size:21px;fill:#c4c4c4}"
+        "@media (prefers-reduced-motion: reduce){circle{display:none}}</style>\n"
+        '<rect width="800" height="710" rx="14" fill="#2d2d2d"/>\n'
+        f'{lines}\n{boxes}\n<text x="672" y="288" class="s">watches</text>\n</svg>\n'
+    )
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     page = Path(sys.argv[1]).read_text(encoding="utf-8")
     check_counts_only(page)
+    n = numbers(page)
+    # The server panels are not buttons in the source page; make them answer a click too.
+    page, servers = re.subn(r'<section class="e-server" data-node="(o-box:server\d)">',
+                            r'<section class="e-server box" data-id="\1" data-node="\1" tabindex="0">', page)
+    if servers != 3:
+        sys.exit("Expected three server panels. Nothing written.")
+    page = describe(page).replace("<title>Homelab</title>", "<title>modem7's homelab</title>", 1)
 
-    meta = (f'<meta property="og:title" content="My homelab">\n'
+    meta = (f'<meta property="og:title" content="modem7&#39;s homelab">\n'
             f'<meta property="og:description" content="How it fits together, with moving parts.">\n'
             f'<meta property="og:image" content="{SITE}social.png">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
             # Narrow screens scroll the Overview sideways; squeezed, its columns overlap.
             f'<style>.t-sheet{{min-width:1100px}}</style>\n</head>')
-    link = (f'<footer class="showcase" style="padding:0 32px 28px"><a href="{REPO}" '
-            f'style="color:#EDEDED">How it is built, and how I would rebuild it</a></footer>\n'
-            # Open on the Overview, the tab that moves, where there is room for it.
-            f'<script>if (innerWidth >= 1100) document.querySelector(\'button[data-view="overview"]\').click()'
-            f'</script>\n</body>')
-    site = page.replace("</head>", meta, 1).replace("</body>", link, 1)
+    intro = (f'<div class="showcase" style="padding:24px 32px 0">'
+             f'<p style="font-size:22px;font-weight:700;margin:0 0 6px">{n["containers"]} containers, '
+             f'a two-node Proxmox cluster, and one server outside the house that tells me when it '
+             f'all falls over.</p><p style="margin:0;font-size:14px;color:#B8B8B8">This is modem7&#39;s '
+             f'homelab. Choose any box to ask what it does, or read <a href="{REPO}" '
+             f'style="color:#EDEDED">how it is built and how I would rebuild it</a>.</p></div>\n')
+    # Open on the Overview, the tab that moves, where there is room for it.
+    start = ('<script>if (innerWidth >= 1100) document.querySelector(\'button[data-view="overview"]\')'
+             '.click()</script>\n</body>')
+    site = page.replace("</head>", meta, 1).replace("</body>", start, 1)
+    site, placed = re.subn(r"<body[^>]*>\n?", lambda m: m.group(0) + intro, site, count=1)
+    if not placed:
+        sys.exit("The page has no body tag. Nothing written.")
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
         profile = str(Path(temp, "profile"))
@@ -135,6 +250,7 @@ def main() -> None:
             encoding="utf-8", newline="\n",
         )
 
+    (ROOT / "docs/img/hero.svg").write_text(hero(n), encoding="utf-8", newline="\n")
     (ROOT / "site/index.html").write_text(site, encoding="utf-8", newline="\n")
     print(f"Wrote site/index.html, site/social.png and docs/img/ "
           f"({len(drawn['dots'])} moving dots).")
