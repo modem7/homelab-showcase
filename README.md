@@ -43,6 +43,15 @@ losing both nodes.
 - [Disaster recovery](docs/recovery.md): dependencies, rebuild order and failure scenarios.
 - [Decision records](docs/decisions.md): the main choices and why.
 
+## Field notes
+
+Problems met along the way, written up for the next person.
+
+- [When a CrowdSec ban goes missing from your blocklist mirror](https://www.modem7.com/books/homelab-notes/page/when-a-crowdsec-ban-goes-missing-from-your-blocklist-mirror): banned locally, but the firewall never heard about it.
+- [Matter over Thread on UniFi](https://www.modem7.com/books/homelab-notes/page/matter-over-thread-on-unifi-ipv6-vlans-and-mdns): why IPv6 stays on.
+- [Project secrets with SOPS and age](https://www.modem7.com/books/homelab-notes/page/project-secrets-with-sops-and-age-without-a-server): no secrets server to run.
+- [A stateless Linux worker for Claude Code](https://www.modem7.com/books/homelab-notes/page/a-stateless-linux-worker-for-claude-code): somewhere safe to send the Linux jobs.
+
 ## Tools that came out of it
 
 - [homelab-inventory](https://github.com/modem7/homelab-inventory): documentation and diagrams from live APIs.
