@@ -211,6 +211,7 @@ body.t h1{font-family:inherit;font-weight:600;font-size:30px}
 .showcase .sc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
 .showcase .sc-actions a,.showcase .sc-actions button{font:inherit;color:#ff9296;background:none;border:1px solid #4c535c;border-radius:4px;padding:8px 16px;text-decoration:none;cursor:pointer}
 .showcase .sc-actions a:first-child{background:#c8102e;border-color:#c8102e;color:#fff}
+.showcase h3 a{color:#ff9296}
 .showcase :focus-visible{outline:2px solid #ff9296;outline-offset:2px}
 .showcase .sc-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .showcase .sc-card{background:#343940;border:1px solid #4c535c;border-radius:10px;padding:18px}
@@ -273,6 +274,17 @@ body.t h1{font-family:inherit;font-weight:600;font-size:30px}
     <div class="sc-card"><h3>Every day</h3>Guests and application files are backed up, databases are dumped while their services keep running, and copies go off site.</div>
     <div class="sc-card"><h3>As updates appear</h3>Renovate opens pull requests for new versions. PatchMon tracks which systems need patching.</div>
     <div class="sc-card"><h3>When something changes</h3>One command redraws the diagrams from the live systems.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Field notes</h2>
+  <p class="sc-muted">Problems met along the way, written up for the next person.</p>
+  <div class="sc-grid sc-tools">
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/when-a-crowdsec-ban-goes-missing-from-your-blocklist-mirror">When a CrowdSec ban goes missing from your blocklist mirror</a></h3>Banned locally, but the firewall never heard about it.</div>
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/matter-over-thread-on-unifi-ipv6-vlans-and-mdns">Matter over Thread on UniFi</a></h3>Why IPv6 stays on.</div>
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/project-secrets-with-sops-and-age-without-a-server">Project secrets with SOPS and age</a></h3>No secrets server to run.</div>
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/a-stateless-linux-worker-for-claude-code">A stateless Linux worker for Claude Code</a></h3>Somewhere safe to send the Linux jobs.</div>
   </div>
 </section>
 
