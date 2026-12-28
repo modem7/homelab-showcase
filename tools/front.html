@@ -16,7 +16,7 @@
 .showcase .sc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
 .showcase .sc-actions a,.showcase .sc-actions button{font:inherit;color:#ff9296;background:none;border:1px solid #4c535c;border-radius:4px;padding:8px 16px;text-decoration:none;cursor:pointer}
 .showcase .sc-actions a:first-child{background:#c8102e;border-color:#c8102e;color:#fff}
-.showcase h3 a{color:#ff9296}
+.showcase h3 a,.showcase .sc-who a{color:#ff9296}
 .showcase :focus-visible{outline:2px solid #ff9296;outline-offset:2px}
 .showcase .sc-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .showcase .sc-card{background:#343940;border:1px solid #4c535c;border-radius:10px;padding:18px}
@@ -35,6 +35,10 @@
 <section class="sc-hero">
   <h1>{{CONTAINERS}} containers. {{GUESTS}} guests. 3 servers.<br>Real people rely on it.</h1>
   <p class="sc-muted">A two-node Proxmox cluster, and one server outside the house that tells me when it all falls over.</p>
+  <p class="sc-who">I'm modem7, and I've been running a homelab since 2012.
+    <a href="https://github.com/modem7">GitHub</a> ·
+    <a href="https://hub.docker.com/u/modem7">Docker Hub</a> ·
+    <a href="https://www.modem7.com">Wiki</a></p>
   <svg id="sc-wall" viewBox="0 0 1000 420" role="img" aria-label="{{WALL_LABEL}}"></svg>
   <div class="sc-actions">
     <a href="#toolbox">What runs it</a>
