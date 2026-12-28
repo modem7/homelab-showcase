@@ -85,9 +85,9 @@ before doing this, and be sure the other node is really off.
 
 Some Linux containers should start on the surviving node from their last copy, losing up to two
 hours of changes. Check that they did. Then restore the other guests, the most needed first, in the
-rebuild order. If server B is the lost node, the front door, sign-in and storage
-go with it. Restore guest B1 on server A if it has room. Storage returns once server B, or a
-replacement with the storage disks attached, is running.
+rebuild order. Some services depend on one node. If that is the node lost, restore its main guest
+on the other first, if it has room. Storage returns once the lost node, or a replacement with the
+storage disks attached, is running.
 
 ### A storage disk fails
 

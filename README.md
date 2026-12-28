@@ -33,9 +33,8 @@ This is my real homelab: how it is put together, why, and how I would rebuild it
 ## What if a server dies?
 
 A third voter keeps the surviving Proxmox node in charge, and some containers should start there
-from a copy at most two hours old. If the node lost is the one holding the front door and storage,
-there is more to do. [The recovery plan](docs/recovery.md#failure-scenarios) covers that, down to
-losing both nodes.
+from a copy at most two hours old. Some losses take more work than that.
+[The recovery plan](docs/recovery.md#failure-scenarios) covers them, down to losing both nodes.
 
 ## Read
 
