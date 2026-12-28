@@ -183,6 +183,21 @@ def hero(n: dict) -> str:
     )
 
 
+def front(n: dict) -> str:
+    """The front page above the diagrams: tools/front.html with this run's counts in it."""
+    servers = [[name, count] for name, _, count in n["servers"]]
+    values = {
+        "CONTAINERS": n["containers"],
+        "GUESTS": sum(guests or 0 for _, guests, _ in n["servers"]),
+        "WALL_LABEL": html.escape("Containers gathering into " + ", ".join(
+            f"{name} with {count}" for name, count in servers)),
+        "SERVERS": json.dumps(servers).replace("</", "<\\/"),
+        "REPO": REPO,
+    }
+    page = (ROOT / "tools/front.html").read_text(encoding="utf-8")
+    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: str(values[m[1]]), page)
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -202,12 +217,7 @@ def main() -> None:
             f'<meta name="twitter:card" content="summary_large_image">\n'
             # Narrow screens scroll the Overview sideways; squeezed, its columns overlap.
             f'<style>.t-sheet{{min-width:1100px}}</style>\n</head>')
-    intro = (f'<div class="showcase" style="padding:24px 32px 0">'
-             f'<p style="font-size:22px;font-weight:700;margin:0 0 6px">{n["containers"]} containers, '
-             f'a two-node Proxmox cluster, and one server outside the house that tells me when it '
-             f'all falls over.</p><p style="margin:0;font-size:14px;color:#B8B8B8">This is modem7&#39;s '
-             f'homelab. Choose any box to ask what it does, or read <a href="{REPO}" '
-             f'style="color:#EDEDED">how it is built and how I would rebuild it</a>.</p></div>\n')
+    intro = front(n)
     # Open on the Overview, the tab that moves, where there is room for it.
     start = ('<script>if (innerWidth >= 1100) document.querySelector(\'button[data-view="overview"]\')'
              '.click();'
