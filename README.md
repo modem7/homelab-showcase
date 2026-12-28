@@ -2,6 +2,9 @@
 
 **93 containers, a two-node Proxmox cluster, and one server outside the house that tells me when it all falls over.**
 
+I'm Alex (modem7), and I've been running a homelab since 2012.
+[GitHub](https://github.com/modem7) · [Docker Hub](https://hub.docker.com/u/modem7) · [Wiki](https://www.modem7.com)
+
 This is my real homelab: how it is put together, why, and how I would rebuild it from nothing.
 
 ### [▶ Explore the live diagram](https://modem7.github.io/homelab-showcase/#detail)
