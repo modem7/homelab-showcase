@@ -3,7 +3,8 @@
 .showcase{max-width:1040px;margin:0 auto;padding:36px 20px 24px;font-size:16px;line-height:1.6;color:#e4e7eb}
 .showcase h1,.showcase h2,.showcase h3{color:#fff;font-weight:400;font-family:inherit;margin:0}
 .showcase .sc-hero{text-align:center}
-.showcase .sc-hero h1{font-size:clamp(28px,5vw,52px);line-height:1.15;margin-bottom:12px}
+.showcase .sc-hero h1{font-size:clamp(28px,5vw,52px);line-height:1.15;margin-bottom:12px;font-weight:400}
+@media (max-width:600px){.showcase .sc-label{font-size:30px}}
 .showcase section{padding-top:56px}
 .showcase section.sc-hero{padding-top:0}
 .showcase h2{font-size:28px}
@@ -29,7 +30,7 @@
 .showcase .sc-week .sc-card{position:relative}
 .showcase .sc-week .sc-card::before{content:"";position:absolute;left:-30px;top:24px;width:11px;height:11px;border-radius:50%;background:#c8102e}
 @media (prefers-reduced-motion:reduce){.showcase circle,.showcase .sc-label{transition:none}}
-@media print{.showcase{display:none}}
+@media print{.showcase:not(#detail){display:none}}
 </style>
 
 <section class="sc-hero">
@@ -39,7 +40,7 @@
     <a href="https://github.com/modem7">GitHub</a> ·
     <a href="https://hub.docker.com/u/modem7">Docker Hub</a> ·
     <a href="https://www.modem7.com">Wiki</a></p>
-  <svg id="sc-wall" viewBox="0 0 1000 420" role="img" aria-label="{{WALL_LABEL}}"></svg>
+  <svg id="sc-wall" viewBox="0 0 1000 450" role="img" aria-label="{{WALL_LABEL}}"></svg>
   <div class="sc-actions">
     <a href="#toolbox">What runs it</a>
     <a href="#detail">How it fits together</a>
@@ -76,7 +77,7 @@
 
 <section>
   <h2>A week that runs itself</h2>
-  <p class="sc-muted">What happens without anyone touching it.</p>
+  <p class="sc-muted">Most of this happens without anyone touching it.</p>
   <div class="sc-week">
     <div class="sc-card"><h3>Any hour</h3>A container that fails its health check is restarted. Container changes send a notification.</div>
     <div class="sc-card"><h3>Around the clock</h3>A monitor outside the house watches the services and raises the alarm. CrowdSec bans attackers.</div>
@@ -113,7 +114,7 @@
         x: centres[s] + (i % widths[s] - (widths[s] - 1) / 2) * 25,
         y: 190 + (Math.floor(i / widths[s]) - (rows - 1) / 2) * 25});
     }
-    [[s === 2 ? name + " · outside the home" : name, 360, 20], [count + " containers", 388, 16]].forEach(([text, y, size]) => {
+    [[name, 362, 20], [count + " containers", 398, 16], ...(s === 2 ? [["outside the home", 434, 16]] : [])].forEach(([text, y, size]) => {
       const label = document.createElementNS(NS, "text");
       label.textContent = text;
       Object.entries({x: centres[s], y, "text-anchor": "middle", "font-size": size, class: "sc-label", fill: "#e4e7eb"})
@@ -141,7 +142,9 @@
     setTimeout(gather, 900);
   };
   scatter();
-  document.getElementById("sc-replay").addEventListener("click", scatter);
+  const replay = document.getElementById("sc-replay");
+  replay.hidden = still;
+  replay.addEventListener("click", scatter);
 })();
 </script>
 </div>
