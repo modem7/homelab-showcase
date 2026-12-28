@@ -2,11 +2,14 @@
 
 **93 containers, a two-node Proxmox cluster, and one server outside the house that tells me when it all falls over.**
 
+I'm Alex (modem7), and I've been running a homelab since 2012.
+[GitHub](https://github.com/modem7) · [Docker Hub](https://hub.docker.com/u/modem7) · [Wiki](https://www.modem7.com)
+
 This is my real homelab: how it is put together, why, and how I would rebuild it from nothing.
 
-### [▶ Explore the live diagram](https://modem7.github.io/homelab-showcase/)
+### [▶ Explore the live diagram](https://modem7.github.io/homelab-showcase/#detail)
 
-[![Animated overview: visitors pass through Cloudflare and Traefik to two home servers, a third server sits outside, and all are copied to backups](docs/img/hero.svg)](https://modem7.github.io/homelab-showcase/)
+[![Animated overview: visitors pass through Cloudflare and Traefik to two home servers, a third server sits outside, and all are copied to backups](docs/img/hero.svg)](https://modem7.github.io/homelab-showcase/#detail)
 
 [![Licence: CC BY 4.0](https://img.shields.io/badge/licence-CC%20BY%204.0-981e32)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/modem7/homelab-showcase?color=981e32)](https://github.com/modem7/homelab-showcase/commits/master)
@@ -65,10 +68,12 @@ and configuration files are not included. It is a description to read, not somet
 
 ## About the diagrams
 
-The diagrams and the [live site](https://modem7.github.io/homelab-showcase/) come from the counts-only
+The diagrams and the [live site](https://modem7.github.io/homelab-showcase/#detail) come from the counts-only
 page that [homelab-inventory](https://github.com/modem7/homelab-inventory) writes. They show data
 collected on 16 December 2026. To refresh them, run this and commit what changes. It needs Python 3.10 or later and Chrome or Edge.
 Whatever is in `site/` is published when it reaches `master`.
+The front section of the site is in `tools/front.html`. Its three figures and tool list are typed
+by hand, so a rebuild does not refresh them.
 
 ```sh
 python tools/build.py path/to/share-counts.html

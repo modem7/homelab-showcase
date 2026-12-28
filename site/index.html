@@ -193,7 +193,157 @@ body.t h1{font-family:inherit;font-weight:600;font-size:30px}
 <style>.t-sheet{min-width:1100px}</style>
 </head>
 <body class="summary">
-<div class="showcase" style="padding:24px 32px 0"><p style="font-size:22px;font-weight:700;margin:0 0 6px">93 containers, a two-node Proxmox cluster, and one server outside the house that tells me when it all falls over.</p><p style="margin:0;font-size:14px;color:#B8B8B8">This is modem7&#39;s homelab. Choose any box to ask what it does, or read <a href="https://github.com/modem7/homelab-showcase" style="color:#EDEDED">how it is built and how I would rebuild it</a>.</p></div>
+<div class="showcase">
+<style>
+.showcase{max-width:1040px;margin:0 auto;padding:36px 20px 24px;font-size:16px;line-height:1.6;color:#e4e7eb}
+.showcase h1,.showcase h2,.showcase h3{color:#fff;font-weight:400;font-family:inherit;margin:0}
+.showcase .sc-hero{text-align:center}
+.showcase .sc-hero h1{font-size:clamp(28px,5vw,52px);line-height:1.15;margin-bottom:12px;font-weight:400}
+@media (max-width:600px){.showcase .sc-label{font-size:30px}}
+.showcase section{padding-top:56px}
+.showcase section.sc-hero{padding-top:0}
+.showcase h2{font-size:28px}
+.showcase h2::after{content:"";display:block;width:56px;height:4px;margin-top:8px;border-radius:2px;background:#c8102e}
+.showcase .sc-muted{color:#bcc2ca}
+.showcase svg{display:block;width:100%;height:auto}
+.showcase circle{transition:cx 1.6s cubic-bezier(.6,0,.2,1),cy 1.6s cubic-bezier(.6,0,.2,1),fill 1.6s}
+.showcase .sc-label{opacity:0;transition:opacity .8s 1.4s}
+.showcase .sc-gathered .sc-label{opacity:1}
+.showcase .sc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.showcase .sc-actions a,.showcase .sc-actions button{font:inherit;color:#ff9296;background:none;border:1px solid #4c535c;border-radius:4px;padding:8px 16px;text-decoration:none;cursor:pointer}
+.showcase .sc-actions a:first-child{background:#c8102e;border-color:#c8102e;color:#fff}
+.showcase h3 a,.showcase .sc-who a{color:#ff9296}
+.showcase :focus-visible{outline:2px solid #ff9296;outline-offset:2px}
+.showcase .sc-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.showcase .sc-card{background:#343940;border:1px solid #4c535c;border-radius:10px;padding:18px}
+.showcase .sc-card b{display:block;font-size:38px;font-weight:400;color:#fff}
+.showcase .sc-tools{margin-top:20px}
+.showcase h3{font-size:17px;margin-bottom:8px}
+.showcase ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.showcase li{background:#3e444c;border:1px solid #4c535c;border-radius:999px;padding:2px 10px;font-size:13px}
+.showcase .sc-week{display:grid;gap:16px;margin-top:20px;border-left:3px solid #c8102e;padding-left:22px}
+.showcase .sc-week .sc-card{position:relative}
+.showcase .sc-week .sc-card::before{content:"";position:absolute;left:-30px;top:24px;width:11px;height:11px;border-radius:50%;background:#c8102e}
+@media (prefers-reduced-motion:reduce){.showcase circle,.showcase .sc-label{transition:none}}
+@media print{.showcase:not(#detail){display:none}}
+</style>
+
+<section class="sc-hero">
+  <h1>93 containers. 21 guests. 3 servers.<br>Real people rely on it.</h1>
+  <p class="sc-muted">A two-node Proxmox cluster, and one server outside the house that tells me when it all falls over.</p>
+  <p class="sc-who">I'm Alex (modem7), and I've been running a homelab since 2012.
+    <a href="https://github.com/modem7">GitHub</a> ·
+    <a href="https://hub.docker.com/u/modem7">Docker Hub</a> ·
+    <a href="https://www.modem7.com">Wiki</a></p>
+  <svg id="sc-wall" viewBox="0 0 1000 450" role="img" aria-label="Containers gathering into server A with 22, server B with 66, server C with 5"></svg>
+  <div class="sc-actions">
+    <a href="#toolbox">What runs it</a>
+    <a href="#detail">How it fits together</a>
+    <button type="button" id="sc-replay">Replay</button>
+  </div>
+</section>
+
+<section>
+  <div class="sc-grid">
+    <div class="sc-card"><b>1.67M</b>pulls of the Docker images I publish</div>
+    <div class="sc-card"><b>26.8M</b>DNS lookups answered in three months</div>
+    <div class="sc-card"><b>99.42%</b>uptime across 36 monitors in 2026</div>
+  </div>
+  <p class="sc-muted">These three figures are as of 25 December 2026.</p>
+</section>
+
+<section id="toolbox">
+  <h2>The toolbox</h2>
+  <p class="sc-muted">Grouped by the job each tool does.</p>
+  <div class="sc-grid sc-tools">
+    <div class="sc-card"><h3>Run</h3><ul><li>Proxmox Cluster</li><li>Unraid</li><li>Docker</li></ul></div>
+    <div class="sc-card"><h3>Front door</h3><ul><li>Cloudflare</li><li>Traefik</li><li>Authentik</li></ul></div>
+    <div class="sc-card"><h3>Defend</h3><ul><li>CrowdSec</li><li>Blocklist Mirror</li><li>Cloudflare Bouncer</li><li>Docker Socket Proxy</li></ul></div>
+    <div class="sc-card"><h3>Network</h3><ul><li>UniFi</li><li>Pi-hole</li><li>Unbound</li><li>Nebula Sync</li><li>NTP</li><li>Netboot.xyz</li></ul></div>
+    <div class="sc-card"><h3>Patch and ship</h3><ul><li>PatchMon</li><li>APT Cache</li><li>Renovate</li><li>Woodpecker CI</li><li>Self-Hosted GitHub Runners</li></ul></div>
+    <div class="sc-card"><h3>Back up</h3><ul><li>Proxmox Backup Server</li><li>Borgmatic</li><li>Off-Site Copies</li><li>Database Dumps</li><li>Vaultwarden Backup</li></ul></div>
+    <div class="sc-card"><h3>Watch</h3><ul><li>Uptime Kuma</li><li>PiAlert</li><li>Ntfy</li><li>Dockhand</li><li>Dozzle</li><li>Monocker</li><li>AutoHeal</li></ul></div>
+    <div class="sc-card"><h3>Keep secrets</h3><ul><li>SOPS</li><li>Age</li><li>Vaultwarden</li></ul></div>
+    <div class="sc-card"><h3>Home</h3><ul><li>Home Assistant</li><li>ESPHome</li><li>Matter and Thread</li><li>APC UPS</li></ul></div>
+    <div class="sc-card"><h3>Everyday apps</h3><ul><li>BookStack</li><li>Mealie</li><li>Linkwarden</li><li>PhotoPrism</li><li>IT-Tools</li><li>Homepage</li></ul></div>
+    <div class="sc-card"><h3>Built or maintained by me</h3><ul><li>Homelab Inventory</li><li>Taskcrane</li><li>CrowdSec Troubleshooter</li><li>Docker AutoHeal</li><li>Docker Borgmatic</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>A week that runs itself</h2>
+  <p class="sc-muted">Most of this happens without anyone touching it.</p>
+  <div class="sc-week">
+    <div class="sc-card"><h3>Any hour</h3>A container that fails its health check is restarted. Container changes send a notification.</div>
+    <div class="sc-card"><h3>Around the clock</h3>A monitor outside the house watches the services and raises the alarm. CrowdSec bans attackers.</div>
+    <div class="sc-card"><h3>Every day</h3>Guests and application files are backed up, databases are dumped while their services keep running, and copies go off site.</div>
+    <div class="sc-card"><h3>As updates appear</h3>Renovate opens pull requests for new versions. PatchMon tracks which systems need patching.</div>
+    <div class="sc-card"><h3>When something changes</h3>One command redraws the diagrams from the live systems.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Field notes</h2>
+  <p class="sc-muted">Problems met along the way, written up for the next person.</p>
+  <div class="sc-grid sc-tools">
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/when-a-crowdsec-ban-goes-missing-from-your-blocklist-mirror">When a CrowdSec ban goes missing from your blocklist mirror</a></h3>Banned locally, but the firewall never heard about it.</div>
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/matter-over-thread-on-unifi-ipv6-vlans-and-mdns">Matter over Thread on UniFi</a></h3>Why IPv6 stays on.</div>
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/project-secrets-with-sops-and-age-without-a-server">Project secrets with SOPS and age</a></h3>No secrets server to run.</div>
+    <div class="sc-card"><h3><a href="https://www.modem7.com/books/homelab-notes/page/a-stateless-linux-worker-for-claude-code">A stateless Linux worker for Claude Code</a></h3>Somewhere safe to send the Linux jobs.</div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg", wall = document.getElementById("sc-wall");
+  const colours = ["#f0a0a7", "#52d0c0", "#f7a66a"], centres = [190, 520, 850], widths = [6, 11, 5];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dots = [];
+  [["server A", 22], ["server B", 66], ["server C", 5]].forEach(([name, count], s) => {
+    const rows = Math.ceil(count / widths[s]);
+    for (let i = 0; i < count; i++) {
+      const el = document.createElementNS(NS, "circle");
+      el.setAttribute("r", 9);
+      wall.append(el);
+      dots.push({el, colour: colours[s],
+        x: centres[s] + (i % widths[s] - (widths[s] - 1) / 2) * 25,
+        y: 190 + (Math.floor(i / widths[s]) - (rows - 1) / 2) * 25});
+    }
+    [[name, 362, 20], [count + " containers", 398, 16], ...(s === 2 ? [["outside the home", 434, 16]] : [])].forEach(([text, y, size]) => {
+      const label = document.createElementNS(NS, "text");
+      label.textContent = text;
+      Object.entries({x: centres[s], y, "text-anchor": "middle", "font-size": size, class: "sc-label", fill: "#e4e7eb"})
+        .forEach(([key, value]) => label.setAttribute(key, value));
+      wall.append(label);
+    });
+  });
+  const place = (dot, x, y, colour) => {
+    dot.el.setAttribute("cx", x);
+    dot.el.setAttribute("cy", y);
+    dot.el.style.fill = colour;
+  };
+  const gather = () => {
+    wall.classList.add("sc-gathered");
+    dots.forEach((dot) => { dot.el.style.transition = ""; place(dot, dot.x, dot.y, dot.colour); });
+  };
+  const scatter = () => {
+    if (still) { gather(); return; }
+    wall.classList.remove("sc-gathered");
+    dots.forEach((dot) => {
+      dot.el.style.transition = "none";
+      place(dot, 20 + Math.random() * 960, 20 + Math.random() * 380, "#bcc2ca");
+    });
+    wall.getBoundingClientRect();
+    setTimeout(gather, 900);
+  };
+  scatter();
+  const replay = document.getElementById("sc-replay");
+  replay.hidden = still;
+  replay.addEventListener("click", scatter);
+})();
+</script>
+</div>
+<div id="detail" class="showcase" style="padding:40px 32px 0;max-width:none;margin:0"><p style="margin:0;font-size:14px;color:#bcc2ca">Choose any box to ask what it does, or read <a href="https://github.com/modem7/homelab-showcase" style="color:#ff9296">how it is built and how I would rebuild it</a>.</p></div>
 <header>
 <div data-head="summary"><p class="eyebrow">Homelab · Summary</p><h1>Homelab at a glance</h1><p class="sub">What we run, and how it fits together.</p></div><div data-head="overview" hidden><p class="eyebrow">Homelab · Overview</p><h1>The machines, and what moves between them</h1><p class="sub">Web traffic on its way in and backups on their way out.</p></div>
 <nav>
