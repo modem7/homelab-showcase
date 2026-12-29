@@ -148,4 +148,18 @@
 })();
 </script>
 </div>
+<a id="sc-top" href="#" hidden>↑ Top</a>
+<style>
+#sc-top{position:fixed;right:16px;bottom:16px;z-index:10;padding:8px 16px;border-radius:999px;background:#c8102e;color:#fff;font-size:14px;text-decoration:none;box-shadow:0 2px 8px #0008}
+#sc-top:focus-visible{outline:2px solid #ff9296;outline-offset:2px}
+@media print{#sc-top{display:none}}
+</style>
+<script>
+(() => {
+  const top = document.getElementById("sc-top");
+  const show = () => { top.hidden = scrollY < 200; };
+  addEventListener("scroll", show, {passive: true});
+  show();
+})();
+</script>
 <div id="detail" class="showcase" style="padding:40px 32px 0;max-width:none;margin:0"><p style="margin:0;font-size:14px;color:#bcc2ca">Choose any box to ask what it does, or read <a href="{{REPO}}#read" style="color:#ff9296">how it is built and how I would rebuild it</a>.</p></div>
