@@ -10,6 +10,7 @@ The server and guest names here are made up, only to tell machines apart.
 ```mermaid
 flowchart TD
     N[Network] --> P[Proxmox cluster<br/>servers A and B]
+    Q[QDevice on the<br/>Proxmox Backup Server] --> P
     P --> S[Unraid storage<br/>on server B]
     P --> D[DNS<br/>guests A1 and B2]
     P --> A[CrowdSec, Authentik and Traefik<br/>on guest B1]
@@ -49,8 +50,9 @@ Between them, the levels use three places.
 1. **Network.** Bring up the Ubiquiti gateway, switches and access points, restoring the
    controller backup if needed. If DNS will be down for a while, change the network's DNS
    setting to a public resolver.
-2. **Proxmox.** Bring up both nodes if you can. Guests start only while the cluster holds a
-   majority of votes, which one node and the third voter are enough for. Check that first.
+2. **Proxmox.** Bring up both nodes if you can, and the backup server, which runs the QDevice. Guests start only while the cluster holds a
+   majority of votes, which one node and the QDevice on the Proxmox Backup Server are enough for.
+   Check that first.
 3. **Storage.** Restore or start the Unraid virtual machine on server B with its disks passed through, and
    check the shares.
 4. **DNS.** Restore or start guest A1 and guest B2. Check that names resolve, then point the
@@ -79,9 +81,9 @@ The other resolver is on the other node. Confirm it is answering, then restore t
 
 ### A Proxmox node is lost
 
-A third voter keeps the surviving node in the majority. If that voter is down too, guests will not
-start until the expected vote count is lowered by hand. Read the Proxmox cluster documentation
-before doing this, and be sure the other node is really off.
+The QDevice on the Proxmox Backup Server keeps the surviving node in the majority. If the backup
+server is down too, guests will not start until the expected vote count is lowered by hand. Read
+the Proxmox cluster documentation before doing this, and be sure the other node is really off.
 
 Some Linux containers should start on the surviving node from their last copy, losing up to two
 hours of changes. Check that they did. Then restore the other guests, the most needed first, in the

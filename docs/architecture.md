@@ -45,10 +45,21 @@ sign-in.
 
 ## Compute
 
-Two Proxmox nodes form the cluster. Guest disks live on ZFS storage local to each node.
-Guest B1, the largest container host, is one of the guests on server B. A third voter outside the
-two nodes keeps the cluster running when one node is lost. Some Linux containers are also copied
-to the other node every two hours and set to fail over to it.
+Two Proxmox nodes form the cluster. A QDevice on the Proxmox Backup Server, which is not a
+cluster node, gives the third vote. Two votes out of three are enough, so the cluster keeps
+running when one node is lost.
+
+```mermaid
+flowchart LR
+    subgraph C[Proxmox cluster]
+        A[Server A<br/>1 vote] <--> B[Server B<br/>1 vote]
+    end
+    Q[Proxmox Backup Server<br/>QDevice, 1 vote] -.- C
+```
+
+Guest disks live on ZFS storage local to each node. Guest B1, the largest container host, is one
+of the guests on server B. Some Linux containers are also copied to the other node every two
+hours and set to fail over to it.
 
 ## Storage
 
