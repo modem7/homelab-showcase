@@ -36,8 +36,10 @@ ABOUT = {
                 "back early in a rebuild.",
     "guest B2": "The second Pi-hole resolver, on the other node, so DNS survives losing one.",
     "guest C1": "The server outside the home. Uptime Kuma runs on it.",
-    "server A": "One of the two Proxmox cluster nodes at home.",
-    "server B": "The other Proxmox node. It also runs Unraid, which serves the network storage.",
+    "server A": "One of the two Proxmox cluster nodes at home. A QDevice on the backup server "
+                "gives the third vote.",
+    "server B": "The other Proxmox node. It also runs Unraid, which serves the network storage. "
+                "A QDevice on the backup server gives the third vote.",
     "server C": "Outside the home, so monitoring keeps running when the home is offline.",
     "Other guests": "Virtual machines and Linux containers not counted as container hosts.",
     "Backups \u00b7 3 places": "Whole guests, application files, database dumps and the network "
@@ -45,6 +47,16 @@ ABOUT = {
     "Services": "The web apps, published through the front door.",
     "Backups": "Made at more than one level, so one lost file does not mean restoring a machine.",
 }
+
+QUORUM = "Proxmox cluster \u00b7 QDevice on backup server"
+
+# A frame round the two cluster nodes. It hangs off server B and reaches back over server A.
+CLUSTER = ('[data-node="o-box:server2"]::after{content:"";position:absolute;top:-19px;bottom:-9px;'
+           'right:-7px;width:calc(200% + 70px);border:2px dashed #c9c9c9;'
+           'border-radius:20px;pointer-events:none}'
+           '[data-node="o-box:server2"]::before{content:"' + QUORUM + '";position:absolute;z-index:2;'
+           'top:-29px;right:calc(100% + 28px);transform:translateX(50%);white-space:nowrap;pointer-events:none;'
+           'padding:0 10px;background:#2d2d2d;color:#ededed;font-size:13px;font-weight:700}')
 
 # Shows one tab without its controls, and reports the lines and dots the page drew.
 # The width is fixed because headless Chrome lays out --dump-dom narrower than --screenshot.
@@ -160,8 +172,8 @@ def hero(n: dict) -> str:
         line("M400 90 V130", "#5b8fd6", 2) + line("M400 210 V250", "#5b8fd6", 2)
         + line("M300 350 V385 H140 V420", "#9a7bd0", 3) + line("M400 350 V420", "#2a9d8f", 2)
         + line("M660 420 V50 H550", "#e06c75", 4, dashed=True)
-        + line("M140 550 V580 H400 V620", "#b26b9c", 4) + line("M400 550 V620", "#b26b9c", 3)
-        + line("M660 550 V580 H400 V620", "#b26b9c", 5)
+        + line("M140 550 V640 H400 V680", "#b26b9c", 4) + line("M400 550 V680", "#b26b9c", 3)
+        + line("M660 550 V640 H400 V680", "#b26b9c", 5)
     )
     boxes = (
         box(250, 10, 300, 80, "#5b8fd6", "Visitors", f"{n['apps']} apps reachable")
@@ -171,15 +183,21 @@ def hero(n: dict) -> str:
         + box(20, 420, 240, 130, "#9a7bd0", a, f"{a_guests} guests", f"{a_count} containers")
         + box(280, 420, 240, 130, "#2a9d8f", b, f"{b_guests} guests", f"{b_count} containers")
         + box(540, 420, 240, 130, "#8894ad", c, "outside the home", f"{c_count} containers")
-        + box(250, 620, 300, 80, "#b26b9c", "Backups", f"in {n['places']} places")
+        + box(250, 680, 300, 80, "#b26b9c", "Backups", f"in {n['places']} places")
+    )
+    cluster = (
+        '<rect x="10" y="404" width="520" height="218" rx="16" fill="none" stroke="#ededed" '
+        'stroke-width="2" stroke-dasharray="7 6"/>'
+        '<text x="270" y="580" class="s">2-node cluster</text>'
+        '<text x="270" y="606" class="s">+ QDevice on PBS</text>'
     )
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 710" width="800" height="710">\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 770" width="800" height="770">\n'
         "<style>text{font-family:system-ui,'Segoe UI',sans-serif;text-anchor:middle}"
         ".t{font-size:28px;font-weight:700;fill:#ededed}.s{font-size:21px;fill:#c4c4c4}"
         "@media (prefers-reduced-motion: reduce){circle{display:none}}</style>\n"
-        '<rect width="800" height="710" rx="14" fill="#2d2d2d"/>\n'
-        f'{lines}\n{boxes}\n<text x="660" y="36" class="s">watches</text>\n</svg>\n'
+        '<rect width="800" height="770" rx="14" fill="#2d2d2d"/>\n'
+        f'{lines}\n{boxes}\n{cluster}\n<text x="660" y="36" class="s">watches</text>\n</svg>\n'
     )
 
 
@@ -216,7 +234,7 @@ def main() -> None:
             f'<meta property="og:image" content="{SITE}social.png">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
             # Narrow screens scroll the Overview sideways; squeezed, its columns overlap.
-            f'<style>.t-sheet{{min-width:1100px}}</style>\n</head>')
+            f'<style>.t-sheet{{min-width:1100px}}{CLUSTER}</style>\n</head>')
     intro = front(n)
     # Open on the Overview, the tab that moves, where there is room for it.
     start = ('<script>if (innerWidth >= 1100) document.querySelector(\'button[data-view="overview"]\')'

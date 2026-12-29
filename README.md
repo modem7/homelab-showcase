@@ -9,7 +9,7 @@ This is my real homelab: how it is put together, why, and how I would rebuild it
 
 ### [▶ Explore the live diagram](https://modem7.github.io/homelab-showcase/#detail)
 
-[![Animated overview: visitors pass through Cloudflare and Traefik to two home servers, a third server sits outside, and all are copied to backups](docs/img/hero.svg)](https://modem7.github.io/homelab-showcase/#detail)
+[![Animated overview: visitors pass through Cloudflare and Traefik to two home servers in a cluster with a QDevice, a third server sits outside, and all are copied to backups](docs/img/hero.svg)](https://modem7.github.io/homelab-showcase/#detail)
 
 [![Licence: CC BY 4.0](https://img.shields.io/badge/licence-CC%20BY%204.0-981e32)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/modem7/homelab-showcase?color=981e32)](https://github.com/modem7/homelab-showcase/commits/master)
@@ -35,8 +35,9 @@ This is my real homelab: how it is put together, why, and how I would rebuild it
 
 ## What if a server dies?
 
-A third voter keeps the surviving Proxmox node in charge, and some containers should start there
-from a copy at most two hours old. Some losses take more work than that.
+A QDevice on the backup server gives the surviving Proxmox node the vote it needs, and some
+containers should start there from a copy at most two hours old. Some losses take more work than
+that.
 [The recovery plan](docs/recovery.md#failure-scenarios) covers them, down to losing both nodes.
 
 ## Read

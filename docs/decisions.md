@@ -8,7 +8,8 @@ Services run on a two-node Proxmox cluster, and Unraid only serves storage.
 
 **Why:** each layer can be rebuilt without redesigning the other.
 
-**Consequence:** the [rebuild order](recovery.md#rebuild-order) matters.
+**Consequence:** the [rebuild order](recovery.md#rebuild-order) matters. Two nodes cannot
+outvote each other, so a QDevice on the Proxmox Backup Server gives the third vote.
 
 ## 2. Monitoring lives outside the home
 
