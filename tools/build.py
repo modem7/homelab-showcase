@@ -48,15 +48,15 @@ ABOUT = {
     "Backups": "Made at more than one level, so one lost file does not mean restoring a machine.",
 }
 
-QUORUM = "Proxmox cluster \u00b7 third vote: QDevice on the backup server"
+QUORUM = "Proxmox cluster \u00b7 QDevice on backup server"
 
 # A frame round the two cluster nodes. It hangs off server B and reaches back over server A.
 CLUSTER = ('[data-node="o-box:server2"]::after{content:"";position:absolute;top:-19px;bottom:-9px;'
            'right:-7px;width:calc(200% + 70px);border:2px dashed #c9c9c9;'
            'border-radius:20px;pointer-events:none}'
            '[data-node="o-box:server2"]::before{content:"' + QUORUM + '";position:absolute;z-index:2;'
-           'top:-29px;right:calc(100% + 28px);transform:translateX(50%);white-space:nowrap;'
-           'padding:0 10px;background:#2d2d2d;color:#ededed;font-size:14px;font-weight:700}')
+           'top:-29px;right:calc(100% + 28px);transform:translateX(50%);white-space:nowrap;pointer-events:none;'
+           'padding:0 10px;background:#2d2d2d;color:#ededed;font-size:13px;font-weight:700}')
 
 # Shows one tab without its controls, and reports the lines and dots the page drew.
 # The width is fixed because headless Chrome lays out --dump-dom narrower than --screenshot.

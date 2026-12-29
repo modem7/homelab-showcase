@@ -6,7 +6,7 @@ The server and guest names here are made up, only to tell machines apart.
 
 ## Overview
 
-![Overview: visitors reach Traefik through Cloudflare; three servers copy to backups](img/overview.svg)
+![Overview: visitors reach Traefik through Cloudflare; two clustered servers with a QDevice, and a third, copy to backups](img/overview.svg)
 
 - **Server A** and **server B** are the two nodes of a Proxmox cluster. Between them they hold
   21 guests: virtual machines and Linux containers.
@@ -45,8 +45,8 @@ sign-in.
 
 ## Compute
 
-Two Proxmox nodes form the cluster. A QDevice on the Proxmox Backup Server, which is not a
-cluster node, gives the third vote. Two votes out of three are enough, so the cluster keeps
+Two Proxmox nodes form the cluster. A QDevice on the Proxmox Backup Server, a separate
+machine that is not a cluster node, gives the third vote. Two votes out of three are enough, so the cluster keeps
 running when one node is lost.
 
 ```mermaid

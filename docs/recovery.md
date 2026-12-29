@@ -50,9 +50,9 @@ Between them, the levels use three places.
 1. **Network.** Bring up the Ubiquiti gateway, switches and access points, restoring the
    controller backup if needed. If DNS will be down for a while, change the network's DNS
    setting to a public resolver.
-2. **Proxmox.** Bring up both nodes if you can, and the backup server, which runs the QDevice. Guests start only while the cluster holds a
-   majority of votes, which one node and the QDevice on the Proxmox Backup Server are enough for.
-   Check that first.
+2. **Proxmox.** Bring up both nodes if you can, and the backup server, which runs the QDevice.
+   Guests start only while the cluster holds a majority of votes. One node and the QDevice are
+   enough. Check that first.
 3. **Storage.** Restore or start the Unraid virtual machine on server B with its disks passed through, and
    check the shares.
 4. **DNS.** Restore or start guest A1 and guest B2. Check that names resolve, then point the
@@ -82,8 +82,11 @@ The other resolver is on the other node. Confirm it is answering, then restore t
 ### A Proxmox node is lost
 
 The QDevice on the Proxmox Backup Server keeps the surviving node in the majority. If the backup
-server is down too, guests will not start until the expected vote count is lowered by hand. Read
-the Proxmox cluster documentation before doing this, and be sure the other node is really off.
+server is down too, guests will not start until the expected vote count is lowered by hand. A
+node that was running guests set to fail over restarts itself when it loses the majority, which
+stops its guests. Read the Proxmox cluster documentation before lowering the count, and be sure
+the other node is really off. To replace a node, remove the QDevice first and set it up again
+afterwards.
 
 Some Linux containers should start on the surviving node from their last copy, losing up to two
 hours of changes. Check that they did. Then restore the other guests, the most needed first, in the
