@@ -85,7 +85,7 @@ Home Assistant runs in its own virtual machine on the cluster. The device counts
   [The field note](https://www.modem7.com/books/homelab-notes/page/matter-over-thread-on-unifi-ipv6-vlans-and-mdns)
   covers what the network needs for it.
 - **Wi-Fi, Bluetooth and cloud services** make up the rest.
-- **Smart wall switches and relays** can still be operated by hand when Home Assistant is off.
+- **Smart wall switches and relays** are meant to be operated by hand when Home Assistant is off.
 
 The device and automation lists are generated from Home Assistant into a private repository,
 next to the restore steps, so that someone else could rebuild it.
