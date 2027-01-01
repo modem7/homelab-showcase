@@ -45,6 +45,7 @@ that.
 - [Architecture](docs/architecture.md): the layers, with diagrams.
 - [Disaster recovery](docs/recovery.md): dependencies, rebuild order and failure scenarios.
 - [Decision records](docs/decisions.md): the main choices and why.
+- [Smart home](docs/architecture.md#smart-home): how the devices connect.
 
 ## Field notes
 

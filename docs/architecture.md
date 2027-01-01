@@ -72,6 +72,25 @@ elsewhere in the cluster, and the cluster mounts its shares.
 Containers are defined with Docker Compose. Guest B1 runs 57 of the 93. Containers with health
 checks that fail are restarted automatically, and changes of container state send a notification.
 
+## Smart home
+
+Home Assistant runs in its own virtual machine on the cluster. The device counts here are from
+1 January 2027, later than the counts above.
+
+![Smart home: Zigbee, Matter over Thread, Wi-Fi, Bluetooth and cloud devices all meet in Home Assistant](img/smart-home.svg)
+
+- **Zigbee** is the largest group, about 70 devices. Zigbee2MQTT talks to them through a
+  network-attached coordinator, so the radio does not have to be plugged into a server.
+- **Matter over Thread** covers a handful of devices.
+  [The field note](https://www.modem7.com/books/homelab-notes/page/matter-over-thread-on-unifi-ipv6-vlans-and-mdns)
+  covers what the network needs for it.
+- **Wi-Fi, Bluetooth and cloud services** make up the rest.
+- **Wall switches and relays** are automated like everything else, and should still switch the lights
+  if Home Assistant is down.
+
+The device and automation lists are generated from Home Assistant into a private repository,
+next to the restore steps, so that someone else could rebuild it.
+
 ## Monitoring
 
 Uptime Kuma runs on server C, outside the home, so it keeps running when the home is offline.
