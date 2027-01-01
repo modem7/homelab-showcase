@@ -90,6 +90,7 @@ Home Assistant runs in its own virtual machine on the cluster. The device counts
 The device and automation lists are generated from Home Assistant into a private repository,
 next to the restore steps, so that someone else could rebuild it.
 
+## Monitoring
 
 Uptime Kuma runs on server C, outside the home, so it keeps running when the home is offline.
 A Homepage dashboard gives one view of the services.
